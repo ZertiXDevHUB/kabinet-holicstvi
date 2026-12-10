@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+---
+<footer class="ftr">
+  <p>© {new Date().getFullYear()} {site.name} · {site.tag}</p>
+  <p>{site.street}, Praha 2 · <a href={`tel:${site.tel}`}>{site.phone}</a></p>
+</footer>
+<div class="bar">
+  <a class="btn ghost" href={`tel:${site.tel}`}>Zavolat</a>
+  <button class="btn" data-open-booking type="button">Rezervovat</button>
+</div>

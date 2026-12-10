@@ -1,0 +1,25 @@
+---
+import { groups } from '../data/site';
+---
+<section class="sec" id="cenik">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ceník</h2>
+      <p>Ceny jsou konečné. Platit můžete hotově i kartou.</p>
+    </div>
+    <ul class="ledger">
+      {groups.map((g) => (
+        <>
+          <li class="grp">{g.name}</li>
+          {g.items.map((s) => (
+            <li class="row">
+              <div class="n"><h3>{s.name}</h3><p>{s.desc}</p></div>
+              <span class="t">{s.min} min</span>
+              <span class="p">{s.price} Kč</span>
+            </li>
+          ))}
+        </>
+      ))}
+    </ul>
+  </div>
+</section>

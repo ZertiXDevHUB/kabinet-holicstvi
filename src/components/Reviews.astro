@@ -1,0 +1,17 @@
+---
+import { site, reviews } from '../data/site';
+---
+<section class="sec" id="recenze">
+  <div class="wrap rev-grid">
+    <div class="score">
+      <p class="big">{site.rating}</p>
+      <p class="stars" aria-label="Hodnocení 4,9 z 5 hvězdiček">★★★★★</p>
+      <p class="muted">na Googlu · {site.reviewCount} recenzí</p>
+    </div>
+    <div class="quotes">
+      {reviews.map((r) => (
+        <blockquote><p>{r.text}</p><cite>{r.name} · Google</cite></blockquote>
+      ))}
+    </div>
+  </div>
+</section>

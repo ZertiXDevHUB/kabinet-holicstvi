@@ -1,0 +1,60 @@
+---
+import { site, groups, barbers, windows } from '../data/site';
+---
+<dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+  <div class="d-top">
+    <h2 id="drawer-title">Rezervace</h2>
+    <button class="x" type="button" data-close-drawer aria-label="Zavřít rezervaci">Zavřít</button>
+  </div>
+
+  <form id="book" novalidate>
+    <label class="fld"><span class="lg">Služba</span>
+      <select name="service" required>
+        {groups.map((g) => (
+          <optgroup label={g.name}>
+            {g.items.map((s) => <option value={s.name}>{s.name} · {s.min} min · {s.price} Kč</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+
+    <fieldset class="fld"><legend class="lg">Holič</legend>
+      <div class="chips">
+        <label><input type="radio" name="barber" value="Kdokoliv" checked /><span>Kdokoliv</span></label>
+        {barbers.map((b) => <label><input type="radio" name="barber" value={b.name} /><span>{b.name.split(' ')[0]}</span></label>)}
+      </div>
+    </fieldset>
+
+    <fieldset class="fld"><legend class="lg">Den</legend>
+      <div class="chips" id="days"></div>
+    </fieldset>
+
+    <fieldset class="fld"><legend class="lg">Čas</legend>
+      <div class="chips">
+        {windows.map((w, i) => <label><input type="radio" name="time" value={`${w.label} ${w.range}`} checked={i === 1} /><span>{w.label}<small>{w.range}</small></span></label>)}
+      </div>
+    </fieldset>
+
+    <div class="two">
+      <label class="fld"><span class="lg">Jméno</span><input name="name" autocomplete="given-name" required /></label>
+      <label class="fld"><span class="lg">Telefon</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="777 123 456" required /></label>
+    </div>
+    <p class="err" id="err" role="alert" hidden>Vyplňte prosím jméno a telefon, ať vám můžeme termín potvrdit.</p>
+
+    <button class="btn full" type="submit">Odeslat rezervaci</button>
+    <p class="demo">Ukázková rezervace — formulář nic skutečně neodesílá.</p>
+
+    <div class="or">
+      <span>Nebo rovnou:</span>
+      <a href={`tel:${site.tel}`}>Zavolat</a>
+      <a id="sms" href={`sms:${site.tel}`}>Napsat SMS</a>
+    </div>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <h3>Máme to.</h3>
+    <p id="done-text"></p>
+    <p class="muted">Potvrzení vám pošleme SMS do hodiny v pracovní době.</p>
+    <button class="btn full" type="button" data-close-drawer>Hotovo</button>
+  </div>
+</dialog>

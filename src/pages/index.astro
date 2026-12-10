@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Craft from '../components/Craft.astro';
+import Reviews from '../components/Reviews.astro';
+import Visit from '../components/Visit.astro';
+import Footer from '../components/Footer.astro';
+import BookingDrawer from '../components/BookingDrawer.astro';
+---
+<Base title="Břitva – pánské holičství, Vinohrady, Praha 2" description="Pánské holičství na Vinohradech. Střih, vousy a holení břitvou. Korunní 94, Praha 2. Po–Pá 9–19. Rezervace online nebo na +420 777 842 915.">
+  <Header />
+  <main>
+    <Hero />
+    <div class="marquee" aria-hidden="true">
+      <div class="mq">
+        {[0, 1, 2, 3].map(() => ['Střih', 'Vousy', 'Břitva', 'Horký ručník', 'Dobrá káva'].map((w) => <span>{w}</span>))}
+      </div>
+    </div>
+    <Services />
+    <Craft />
+    <Reviews />
+    <Visit />
+  </main>
+  <Footer />
+  <BookingDrawer />
+</Base>

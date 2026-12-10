@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const links = [['Ceník', '#cenik'], ['Holiči', '#holici'], ['Recenze', '#recenze'], ['Kontakt', '#kontakt']];
+---
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="Břitva holičství – nahoru na úvod">{site.name}<small>{site.tag}</small></a>
+  <nav id="menu" class="menu" aria-label="Hlavní navigace">
+    {links.map(([t, h]) => <a href={h} data-close-menu>{t}</a>)}
+    <a class="menu-tel" href={`tel:${site.tel}`}>{site.phone}</a>
+  </nav>
+  <button class="btn sm hide-m" data-open-booking type="button">Rezervovat</button>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít nabídku">Menu</button>
+</header>

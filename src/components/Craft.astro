@@ -1,0 +1,44 @@
+---
+import { existsSync } from 'node:fs';
+import { barbers, img } from '../data/site';
+
+// Demo portraits from Unsplash. A file public/barbers/<id>.jpg (.jpeg, .png, .webp) replaces them.
+const demo: Record<string, string> = {
+  tomas: '1630827020718-3433092696e7',
+  dan: '1607346256330-dee7af15f7c5',
+  marek: '1656338997878-279d71d48f6e',
+};
+const photo = (id: string) => {
+  const ext = ['jpg', 'jpeg', 'png', 'webp'].find((e) => existsSync(`public/barbers/${id}.${e}`));
+  return ext ? `/barbers/${id}.${ext}` : `https://images.unsplash.com/photo-${demo[id]}?auto=format&fit=crop&crop=faces&w=800&h=1000&q=75`;
+};
+---
+<section class="sec craft" id="holici">
+  <div class="c-row">
+    <figure class="c-img a"><img src={img.craft} alt="Holičské nástroje na tmavé desce" loading="lazy" /></figure>
+    <div class="c-txt">
+      <h2>Jedno křeslo, jeden holič, žádný spěch.</h2>
+      <p>Otevřeli jsme na Vinohradech, protože tu chyběl podnik, kde se stříhá pořádně a v klidu. Každý termín má svůj čas navíc, takže nikdo nikoho nepopohání.</p>
+      <p>Nože brousíme každý týden. Ručníky jsou horké. Kafe je dobré. Víc k tomu není.</p>
+    </div>
+  </div>
+
+  <div class="wrap team">
+    <div class="sec-head">
+      <h2>Kdo vás ostřihá</h2>
+      <p>Tři křesla, tři rukopisy.</p>
+    </div>
+    <ul class="crew">
+      {barbers.map((b) => (
+        <li data-reveal="1">
+          <figure><img src={photo(b.id)} alt={`Portrét – ${b.name}`} width="800" height="1000" loading="lazy" /></figure>
+          <span>{b.role}</span>
+          <h3>{b.name}</h3>
+          <p>{b.note}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <figure class="c-img wide"><img src={img.tools} alt="Holič upravuje zákazníka břitvou" loading="lazy" /></figure>
+</section>

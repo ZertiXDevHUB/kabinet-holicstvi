@@ -1,0 +1,22 @@
+---
+import { site, hours } from '../data/site';
+const sms = `sms:${site.tel}?body=${encodeURIComponent('Dobrý den, chtěl(a) bych se objednat na střih. Hodil by se mi termín: ')}`;
+---
+<section class="sec" id="kontakt">
+  <div class="wrap visit">
+    <div class="v-info">
+      <h2>Najdete nás</h2>
+      <p class="status big-status" data-status><i class="dot"></i><b>Načítám…</b></p>
+      <a class="phone" href={`tel:${site.tel}`} aria-label={`Zavolat na číslo ${site.phone}`}>{site.phone}</a>
+      <p><a class="ulink" href={sms}>Napsat SMS</a></p>
+      <dl class="hours">
+        {hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+      </dl>
+      <address>{site.street}<br />{site.city}</address>
+    </div>
+    <div class="map">
+      <iframe title="Mapa – Korunní 94, Praha 2" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src={`https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=16&hl=cs&output=embed`}></iframe>
+    </div>
+  </div>
+</section>

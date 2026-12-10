@@ -1,0 +1,19 @@
+---
+import { site, img } from '../data/site';
+---
+<section class="hero" id="top">
+  <img class="hero-img" src={img.hero} alt="Interiér holičství se starým koženým křeslem v tlumeném světle" fetchpriority="high" />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="meta fade" style="--d:.15s"><span>{site.street}, Praha 2</span><span class="status" data-status><i class="dot"></i><b>Načítám…</b></span></p>
+    <h1><span class="ln" style="--i:0"><i>Pánské</i></span><span class="ln" style="--i:1"><i>holičství</i></span><span class="ln sub" style="--i:2"><i>na Vinohradech</i></span></h1>
+    <div class="hero-row fade" style="--d:1.1s">
+      <p>Tři křesla, ostré nože a žádná fronta. Přijďte se ostříhat nebo oholit — objednat se můžete za minutu.</p>
+      <div class="actions">
+        <button class="btn" data-open-booking type="button">Rezervovat termín</button>
+        <a class="btn ghost" href={`tel:${site.tel}`}>Zavolat</a>
+      </div>
+    </div>
+  </div>
+</section>
