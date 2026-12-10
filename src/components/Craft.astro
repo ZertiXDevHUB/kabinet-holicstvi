@@ -15,7 +15,7 @@ const photo = (id: string) => {
 ---
 <section class="sec craft" id="holici">
   <div class="c-row">
-    <figure class="c-img a"><img src={img.craft} alt="Holičské nástroje na tmavé desce" loading="lazy" /></figure>
+    <figure class="c-img a"><img src={img.craft} alt="Holičské nástroje na tmavé desce" decoding="async" /></figure>
     <div class="c-txt">
       <h2>Jedno křeslo, jeden holič, žádný spěch.</h2>
       <p>Otevřeli jsme na Vinohradech, protože tu chyběl podnik, kde se stříhá pořádně a v klidu. Každý termín má svůj čas navíc, takže nikdo nikoho nepopohání.</p>
@@ -30,8 +30,8 @@ const photo = (id: string) => {
     </div>
     <ul class="crew">
       {barbers.map((b) => (
-        <li data-reveal="1">
-          <figure><img src={photo(b.id)} alt={`Portrét – ${b.name}`} width="800" height="1000" loading="lazy" /></figure>
+        <li>
+          <figure><img src={photo(b.id)} alt={`Portrét – ${b.name}`} width="800" height="1000" decoding="async" /></figure>
           <span>{b.role}</span>
           <h3>{b.name}</h3>
           <p>{b.note}</p>
@@ -40,5 +40,30 @@ const photo = (id: string) => {
     </ul>
   </div>
 
-  <figure class="c-img wide"><img src={img.tools} alt="Holič upravuje zákazníka břitvou" loading="lazy" /></figure>
+  <figure class="c-img wide"><img src={img.tools} alt="Holič upravuje zákazníka břitvou" decoding="async" /></figure>
 </section>
+
+<script>
+  // Photos stay hidden until they are on screen AND fully downloaded, then fade in left to right
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('#holici figure'));
+  const box = (f: HTMLElement) => f.closest<HTMLElement>('li') ?? f;
+  const ready = (f: HTMLElement) =>
+    Promise.race([f.querySelector('img')!.decode().catch(() => {}), new Promise((done) => setTimeout(done, 6000))]);
+  const crew = Promise.all(frames.filter((f) => f.closest('li')).map(ready));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      const f = e.target as HTMLElement;
+      io.unobserve(f);
+      (f.closest('li') ? crew : ready(f)).then(() => {
+        box(f).style.setProperty('--d', `${i * 0.15}s`);
+        box(f).classList.add('show');
+      });
+    });
+  }, { threshold: 0.15 });
+
+  frames.forEach((f) => {
+    box(f).classList.add('wait');
+    io.observe(f);
+  });
+</script>

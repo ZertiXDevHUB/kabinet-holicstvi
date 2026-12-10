@@ -174,7 +174,7 @@ if (!calm) {
   const score = $('.score .big');
   if (score) score.textContent = '0,0';
   $$('.sec-head,.grp,.row,.c-txt>*,.people li,.quotes blockquote,.score>*,.v-info>*,.map').forEach((el) => (el.dataset.reveal = '1'));
-  $$('.c-img').forEach((el) => (el.dataset.reveal = 'clip'));
+
   const io = new IntersectionObserver((entries) => {
     let i = 0;
     entries.forEach((e) => {
